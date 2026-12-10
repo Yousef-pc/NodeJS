@@ -1,50 +1,79 @@
+// ============================================================================
+// TOPIC: Basic HTTP Routing (Raw Node.js)
+// ============================================================================
+
 import http, { IncomingMessage, ServerResponse } from "node:http";
 
 const PORT = 5001;
 
-const server = http.createServer(
-  (req: IncomingMessage, res: ServerResponse) => {
-    const method = req.method ?? "GET"; // So we know that each req has a method, so why do we do ?? "GET"? Is it a best practive senior engeeniers would do?
+const server = http.createServer((req: IncomingMessage, res: ServerResponse) => {
+  
+  // 1. DEFENSIVE METHOD CHECK
+  // req.method is typed as `string | undefined`. We fallback to "GET" 
+  // to satisfy TypeScript and protect against malformed TCP packets.
+  const method = req.method ?? "GET"; 
 
-    // we already know about req.url
-    // http://localhost:5001/users -> /users
-    // http://localhost:5001/users?id=1 -> /users?id=1
-    // but there are situations in which we only need the
-    // /users, not /users?id=1.
-    // so, we need to convert this req.url into a url object.
-    // and then we're gonna read the pathname.
+  // 2. PARSING THE URL
+  // req.url only gives us the path (e.g., "/users?id=1").
+  // We create a new URL object to easily separate the pathname from the query.
+  // Note: We pass a base URL (http://hostname) because the URL constructor requires it.
+  const requestUrl = new URL(req.url ?? "/", `http://${req.headers.host}`);
+  const pathname = requestUrl.pathname;
 
-    const requestUrl = new URL(req.url ?? "/", `http:${req.headers.host}`);
-    const pathname = requestUrl.pathname;
+  // 3. RESPONSE HEADERS
+  // Set the content type for all routes. 
+  res.setHeader("Content-Type", "text/plain");
 
-    res.setHeader("Content-Type", "text/plain");
+  // --- ROUTES ---
 
-    if (method === "GET" && pathname === "/health") {
-      res.statusCode = 200;
-      res.end("server is healthy");
-      return;
-    }
-
-    if (method === "GET" && pathname === "/users") {
-      res.statusCode = 200;
-      res.end("list of users: jack, john, bruce");
-      return;
-    }
-
-    if (method === "POST" && pathname === "/users") {
-      res.statusCode = 201; // 201 is for when you wanna
-      // create something.
-      res.end("user created successfully");
-      return;
-    }
-
-    res.statusCode = 401; // 401 means this route isn't
-    // present (not found).
-
-    res.end("route not found");
+  // GET /health
+  if (method === "GET" && pathname === "/health") {
+    res.statusCode = 200;
+    res.end("server is healthy");
+    return; // MUST return to prevent further code execution
   }
-);
+
+  // GET /users
+  if (method === "GET" && pathname === "/users") {
+    res.statusCode = 200;
+    res.end("list of users: jack, john, bruce");
+    return;
+  }
+
+  // POST /users
+  if (method === "POST" && pathname === "/users") {
+    res.statusCode = 201; // 201 Created
+    res.end("user created successfully");
+    return;
+  }
+
+  // --- FALLBACK: ROUTE NOT FOUND ---
+  // 👈 FIXED: Changed 401 to 404. 401 means Unauthorized (need to log in). 
+  // 404 means the route doesn't exist.
+  res.statusCode = 404; 
+  res.end("route not found");
+});
 
 server.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-})
+});
+
+// ============================================================================
+// REFERENCE NOTES: HTTP Routing
+// ============================================================================
+
+/*
+--- WHY DO WE USE RETURN? ---
+In raw Node, once you call res.end(), the response is sent. However, the function 
+does NOT automatically stop executing. If you don't add `return`, the code will 
+continue checking the other `if` statements and might try to send a second response 
+(causing the ERR_STREAM_WRITE_AFTER_END crash we saw earlier).
+
+--- STATUS CODES CHEAT SHEET 👈 ---
+- 200 OK: Standard success.
+- 201 Created: Success, and a new resource was created (e.g., POST).
+- 400 Bad Request: Client sent invalid data (e.g., missing fields).
+- 401 Unauthorized: Client is not authenticated (needs to log in).
+- 404 Not Found: The requested route or resource doesn't exist.
+- 500 Internal Server Error: The server crashed or failed.
+*/
