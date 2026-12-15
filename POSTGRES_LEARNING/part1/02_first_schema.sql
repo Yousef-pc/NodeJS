@@ -24,3 +24,6 @@ ORDER BY schema_name; -- sort them alphabetically
 -- 1. information_schema -> This is Postgre's standard
 -- metadata schema.
 -- 2. pg_catalog -> This is Postgre's internal system schema.
+-- 3. pg_toast -> This schema is used for large values. 
+-- 4. public -> This is the PostgreSQL default schema that
+-- would be present in every PostgreSQL database. 
