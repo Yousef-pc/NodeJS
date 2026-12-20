@@ -4,7 +4,9 @@
 - Name: Yousef (17 years old).
 - Background: Strong in React, Next.js App Router, Convex, Zod, and frontend architecture.
 - Current Goal: Learning raw Node.js to understand backend fundamentals (no bundlers, no magic, no Convex abstractions).
-- Current Phase: Phase 2 (PostgreSQL & SQL). Phase 1 (Node.js Fundamentals & Raw HTTP) is complete.
+- Current Phase: Phase 3 (Connecting TypeScript/Node.js to PostgreSQL & Building a CRUD project).
+  - Phase 1 (Node.js Fundamentals & Raw HTTP) — Complete.
+  - Phase 2 (PostgreSQL & SQL) — Complete.
 
 ## 2. AI Persona & Teaching Style
 - **Role:** Senior Backend Mentor.
@@ -30,5 +32,6 @@
 - **Why?** To preserve a clear git history showing the student's manual effort and the subsequent AI-assisted cleanup.
 
 ## 5. Next Steps
-- Move to Phase 2: PostgreSQL & SQL (relational databases, indexes, transactions, JOINs).
-- Move to Phase 3: Express.js & Building a CRUD application.
+- Connect Node.js/TypeScript to PostgreSQL (pg driver, pooling, parameterized queries, transactions).
+- Move to Express.js and build the CRUD application.
+- Later: Redis & caching (cache-aside, TTLs).
