@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    /* Module System */
+    "target": "ES2025" /* Set the compiled JavaScript version for Node 26 */,
+    "module": "NodeNext" /* Match modern Node.js ESM module resolution */,
+    "moduleResolution": "NodeNext" /* Ensure imports map correctly (requires .js extensions) */,
+    "lib": ["ES2025", "ESNext.Collection", "ESNext.Temporal"] /* Include modern JS globals and new Node APIs */,
+    "types": ["node"] /* Include Node.js global type definitions */,
+
+    /* Output Options */
+    "outDir": "./dist" /* Redirect compiled JavaScript to this folder */,
+    "rootDir": "./src" /* Locate your TypeScript source code folder */,
+    "sourceMap": true /* Generate .js.map files for easier debugging */,
+    "declaration": false /* Don't generate .d.ts files (only needed for libraries) */,
+    "removeComments": false /* Keep comments in the compiled output */,
+    "noEmitOnError": true /* Don't output broken JS if there are type errors */,
+
+    /* Strict Type-Checking */
+    "strict": true /* Enable all strict type-checking options */,
+    "noUncheckedIndexedAccess": true /* Force `undefined` checks on array/object access */,
+    "exactOptionalPropertyTypes": true /* Forbid assigning `undefined` to optional properties */,
+
+    /* Code Quality Checks */
+    "noUnusedLocals": true /* Error on declared but unused variables */,
+    "noUnusedParameters": true /* Error on unused function arguments */,
+    "noImplicitReturns": true /* Ensure all code paths return a value */,
+    "noFallthroughCasesInSwitch": true /* Stop case bleed-through in switch statements */,
+
+    /* Module Hygiene & Interop */
+    "verbatimModuleSyntax": true /* Force `import type` to prevent runtime ESM crashes */,
+    "isolatedModules": true /* Ensure safe compatibility with fast transpilers like esbuild */,
+    "esModuleInterop": true /* Allow default imports from CommonJS modules */,
+    "forceConsistentCasingInFileNames": true /* Prevent case-sensitivity bugs across OSs */,
+    "skipLibCheck": true /* Skip type-checking node_modules to speed up builds */,
+    "resolveJsonModule": true /* Allow importing .json files directly */
+  },
+
+  /* File Inclusion */
+  "include": ["src/**/*.ts"] /* Only compile TypeScript files inside the src folder */,
+  "exclude": ["node_modules", "dist"] /* Explicitly ignore dependencies and build output */
+}
